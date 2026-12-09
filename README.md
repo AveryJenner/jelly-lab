@@ -15,7 +15,7 @@ Pull a dolphin’s fin, curl an octopus’s arms, or feed the orca. Six soft bod
   <tr>
     <td align="center"><a href="./assets/previews/dessert.jpg"><img src="./assets/previews/dessert.jpg" alt="Fluted pink jelly dessert"></a><br><strong>Dessert · 果冻</strong><br>Squish · 挤压</td>
     <td align="center"><a href="./assets/previews/dumbo.jpg"><img src="./assets/previews/dumbo.jpg" alt="Yellow dumbo octopus with a cream-colored rim"></a><br><strong>Dumbo · 烟灰蛸</strong><br>Hiccup · 打嗝</td>
-    <td align="center"><a href="./assets/previews/nudi.jpg"><img src="./assets/previews/nudi.jpg" alt="Lavender nudibranch with golden gills and a wavy edge"></a><br><strong>Nudibranch · 海蛞蝓</strong><br>Ripple · 波动</td>
+    <td align="center"><a href="./assets/previews/nudi.jpg?v=10.4"><img src="./assets/previews/nudi.jpg?v=10.4" alt="Matte lavender nudibranch with golden gills and a translucent, wavy edge"></a><br><strong>Nudibranch · 海蛞蝓</strong><br>Ripple · 波动</td>
   </tr>
 </table>
 
