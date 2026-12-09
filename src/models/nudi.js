@@ -98,8 +98,9 @@ export default {
   defaults: { firmness: .42, damping: .35, glow: .40 }, showGlow: true,
   palettes: [
     { name: 'Lavender', swatch: ['#a58ae8','#8961db'], ...material({
-      shell:'#aa93ee', scatter:'#b2a7ff', ref:.37, scatterK:.56, neutral:.09,
-      core:'#a287f6', coreAbs:[5.8,7.1,3.5], coreK:5, dark:'#9570e9', light:'#e0ecff', sucker:'#ffbe05'
+      // 让薄边透出背景光，厚背部靠选择性吸收保留冷紫色。
+      shell:'#c5bdff', scatter:'#9e99ff', ref:.74, scatterK:.125, neutral:.023, ior:1.41,
+      core:'#9882ff', coreAbs:[1.38,1.93,.08], coreK:.46, dark:'#8967ed', light:'#dceaff', sucker:'#ffbe05'
     }) },
     { name: 'Rose', swatch: ['#ffdce5','#e995af'], ...material({
       shell:'#ffc4d5', scatter:'#ffc4da', ref:.37, scatterK:.56, neutral:.09,

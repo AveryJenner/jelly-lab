@@ -12,7 +12,7 @@ import octopus from './models/octopus.js';
 import orca from './models/orca.js';
 import dessert from './models/dessert.js';
 import dumbo from './models/dumbo.js?v=10.1';
-import nudi from './models/nudi.js';
+import nudi from './models/nudi.js?v=10.2';
 
 const MODELS = [dolphin, octopus, orca, dessert, dumbo, nudi];
 const DEF = Object.fromEntries(MODELS.map((m) => [m.key, m]));

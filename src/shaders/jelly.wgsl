@@ -136,7 +136,7 @@ fn pigNudi(in: VOut) -> Pig {
   g.surf = mix(mix(mix(body,F.dark.rgb * vec3f(.77,.12,.75),violet),F.sucker.rgb,gold),vec3f(1.08,1.08,1.36),pearl);
   g.surfA = mix(mix(.25+.49*edge,.63,violet),.94,max(gold,pearl));
   g.absMul = vec3f((1.-.81*edge)*(1.-.93*gold));
-  g.rough = .018+.014*edge;
+  g.rough = 0.0;
   return g;
 }
 
@@ -187,8 +187,14 @@ fn hgPhase(c: f32, gg: f32) -> f32 { let g2 = gg * gg; return (1.0 - g2) / (4.0 
     sigma *= g.absMul;
   }
   let whale = model == 0 || model == 2;
-  rough = clamp(rough + g.rough + (fbm(in.rest * 22.0) - 0.5) * select(0.07, 0.024, whale), 0.08, 0.3);
-  rough = sqrt(sqrt(rough*rough*rough*rough + variance));
+  // 海蛞蝓整层外皮用完全粗糙的表面，跳过亮面果冻的噪声和 0.3 上限。
+  let matte = model == 5 && in.mat == M_SHELL;
+  if (matte) {
+    rough = 1.0;
+  } else {
+    rough = clamp(rough + g.rough + (fbm(in.rest * 22.0) - 0.5) * select(0.07, 0.024, whale), 0.08, 0.3);
+    rough = sqrt(sqrt(rough*rough*rough*rough + variance));
+  }
   // 微观法线扰动（静止空间噪声，随形变一起移动）
   let nz = vec3f(vnoise(in.rest * 60.0), vnoise(in.rest * 60.0 + 11.0), vnoise(in.rest * 60.0 + 23.0)) - 0.5;
   N = normalize(N + nz * select(select(0.008, 0.002, whale), 0.004, model == 1));
@@ -270,8 +276,8 @@ fn hgPhase(c: f32, gg: f32) -> f32 { let g2 = gg * gg; return (1.0 - g2) / (4.0 
   let Rv = reflect(-V, N);
   col += studioEnv(Rv, rough) * Fr * mix(0.55, 1.0, ao);
   col += keyCol * min(1.8, specGGX(N, V, L, rough, f0)) * surfLit * 0.66;
-  col += rimCol * min(3.0, specGGX(N, V, Lr, rough * 0.92, f0)) * 0.38;
-  col += fillCol * specGGX(N, V, Lf, rough + 0.1, f0) * 0.6;
+  col += rimCol * min(3.0, specGGX(N, V, Lr, select(rough * 0.92, rough, matte), f0)) * 0.38;
+  col += fillCol * specGGX(N, V, Lf, select(rough + 0.1, rough, matte), f0) * 0.6;
   return vec4f(col, 1.0);
 }
 
@@ -291,7 +297,9 @@ fn hgPhase(c: f32, gg: f32) -> f32 { let g2 = gg * gg; return (1.0 - g2) / (4.0 
   var sigma = F.absorb.rgb;
   if (in.mat == M_DROP) { sigma = F.drop.rgb; } else if (in.mat == M_FISH) { sigma = F.fish.rgb; }
   // 临界角附近用窄过渡带减轻背面闪烁，保留远侧模具棱线。
-  let refl = studioEnv(R, 0.17) * exp(-sigma * 0.055);
+  // 背面的反射也要展宽，避免透过薄裙边看到锐利的灯带。
+  let matte = i32(F.params.z + 0.5) == 5 && in.mat == M_SHELL;
+  let refl = studioEnv(R, select(0.17, 1.0, matte)) * exp(-sigma * 0.055);
   Fr = mix(Fr, smoothstep(0.84, 1.14, s2), 0.68);
   // 贴地的底面与地面共面，不参与内反射（避免深度冲突噪点）
   let a = clamp(Fr * 0.68, 0.0, 0.85) * smoothstep(0.006, 0.035, in.wp.y);
