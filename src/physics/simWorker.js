@@ -4,7 +4,7 @@
 // Worker → 主线程：loaded（渲染数据）/ frame（节点位置+形变梯度、附属物状态、实时读数）/ error
 
 import { buildModelData, createWorld } from '../modelLoader.js';
-import { Grab } from './grab.js';
+import { Grab } from './grab.js?v=11';
 import { skinPoint } from '../geometry/skinning.js';
 import { UNIT_CM } from './xpbd.js';
 import dolphin from '../models/dolphin.js';
@@ -198,14 +198,15 @@ self.onmessage = (e) => {
         }
         // 头部较重，扩大受力面，让响应更快，同时保留腕尖的局部柔性。
         const r = cell * (prop ? 3 : region === 0 ? 3.8 : 2.18);
-        const g = new Grab(S.world, m.body, m.point, r, prop ? r : cell * 4.5, m.axis, region);
-        g.setTarget(m.point, S.app.time);
+        const g = new Grab(S.world, m.body, m.point, r, prop ? r : cell * 4.5, m.axis, region, m.viewHeight);
+        // 使用输入事件时间，避免多个鼠标事件挤在同一物理帧时产生错误抛速。
+        g.setTarget(m.point, m.time);
         S.grab = g; S.world.grab = g;
         break;
       }
-      case 'grabMove': if (S && S.grab) S.grab.setTarget(m.point, S.app.time); break;
+      case 'grabMove': if (S && S.grab) S.grab.setTarget(m.point, m.time); break;
       case 'twist': if (S && S.grab) S.grab.angle = Math.max(-4, Math.min(4, m.angle)); break;
-      case 'grabEnd': if (S && S.grab) { if (!m.cancelled) S.grab.release(); S.grab = null; S.world.grab = null; } break;
+      case 'grabEnd': if (S && S.grab) { if (!m.cancelled) S.grab.release(m.time); S.grab = null; S.world.grab = null; } break;
     }
   } catch (err) {
     post({ type: 'error', request: m.type, message: (err && err.message) || String(err), stack: err && err.stack });

@@ -4,9 +4,9 @@
 
 import { Renderer } from './renderer.js';
 import { OrbitCamera } from './camera.js';
-import { Interaction } from './interaction.js';
+import { Interaction } from './interaction.js?v=11';
 import { UI } from './ui.js';
-import { normalize } from './math.js';
+import { dot, normalize, sub } from './math.js';
 import dolphin from './models/dolphin.js';
 import octopus from './models/octopus.js';
 import orca from './models/orca.js';
@@ -292,7 +292,7 @@ class App {
     this.sim.postMessage(msg);
   }
 
-  grabStart(hit) {
+  grabStart(hit, time) {
     let c = this.frame.centroid;
     if (hit.body !== 0) {
       const b = this.render.bodies[hit.body], N = this.frame.nodesF; c = [0, 0, 0];
@@ -300,11 +300,14 @@ class App {
     }
     let ax = [hit.point[0] - c[0], hit.point[1] - c[1], hit.point[2] - c[2]];
     if (Math.hypot(...ax) < 1e-3) ax = this.camera.forward.slice();
-    this.input({ type: 'grabStart', body: hit.body, point: hit.point, rest: hit.rest, axis: normalize(ax) });
+    // 拾取平面上一个屏幕高度对应的世界距离，统一不同模型和缩放下的甩动手感。
+    const depth = dot(sub(hit.point, this.camera.eye), this.camera.forward);
+    const viewHeight = 2 * depth * Math.tan(this.camera.fov / 2);
+    this.input({ type: 'grabStart', body: hit.body, point: hit.point, rest: hit.rest, axis: normalize(ax), time, viewHeight });
   }
-  grabMove(p) { this.sim.postMessage({ type: 'grabMove', point: p }); }
+  grabMove(p, time) { this.sim.postMessage({ type: 'grabMove', point: p, time }); }
   twist(a) { this.sim.postMessage({ type: 'twist', angle: a }); }
-  grabEnd(cancelled) { this.sim.postMessage({ type: 'grabEnd', cancelled }); }
+  grabEnd(cancelled, time) { this.sim.postMessage({ type: 'grabEnd', cancelled, time }); }
 
   // ---------- 唯一的主动画循环 ----------
   loop(now) {

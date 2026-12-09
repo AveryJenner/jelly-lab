@@ -43,7 +43,7 @@ export class Interaction {
       if (hit) {
         this.mode = 'grab'; this.grabPointer = e.pointerId; this.twist = 0;
         this.grabPoint = hit.point; this.planeN = this.cam.forward.slice();
-        this.app.grabStart(hit);
+        this.app.grabStart(hit, e.timeStamp * .001);
         this.c.style.cursor = 'grabbing';
       } else { this.mode = 'orbit'; this.cam.dragging = true; this.c.style.cursor = 'default'; }
     } else if (this.pointers.size === 2) {
@@ -59,7 +59,9 @@ export class Interaction {
     const n = this.planeN, p = this.grabPoint;
     const den = rd[0] * n[0] + rd[1] * n[1] + rd[2] * n[2];
     if (Math.abs(den) < 1e-5) return null;
-    const t = ((p[0] - ro[0]) * n[0] + (p[1] - ro[1]) * n[1] + (p[2] - ro[2]) * n[2]) / den;
+    let t = ((p[0] - ro[0]) * n[0] + (p[1] - ro[1]) * n[1] + (p[2] - ro[2]) * n[2]) / den;
+    // 拖到画面下方时沿视线落到桌面，避免只截断高度后目标偏离光标。
+    if (ro[1] > .01 && rd[1] < -1e-5) t = Math.min(t, (.01 - ro[1]) / rd[1]);
     return [ro[0] + rd[0] * t, ro[1] + rd[1] * t, ro[2] + rd[2] * t];
   }
 
@@ -83,7 +85,7 @@ export class Interaction {
     else if (this.mode === 'grab' || this.mode === 'grabTwist') {
       if (e.pointerId === this.grabPointer) {
         const q = this.planePoint(x, y, w, h);
-        if (q) this.app.grabMove(q);
+        if (q) this.app.grabMove(q, e.timeStamp * .001);
       }
       if (this.mode === 'grabTwist' && this.pointers.size >= 2) {
         const pts = [...this.pointers.values()];
@@ -117,7 +119,7 @@ export class Interaction {
     this.pointers.delete(e.pointerId);
     try { if (this.c.hasPointerCapture(e.pointerId)) this.c.releasePointerCapture(e.pointerId); } catch (_) { /* noop */ }
     if (this.mode === 'grab' || this.mode === 'grabTwist') {
-      if (e.pointerId === this.grabPointer) { this.endGrab(e.type !== 'pointerup'); this.mode = this.pointers.size ? 'orbit' : 'idle'; }
+      if (e.pointerId === this.grabPointer) { this.endGrab(e.type !== 'pointerup', e.timeStamp * .001); this.mode = this.pointers.size ? 'orbit' : 'idle'; }
       else if (this.pointers.size === 1) this.mode = 'grab';
     } else if (this.mode === 'pinch') {
       this.mode = this.pointers.size === 1 ? 'orbit' : 'idle';
@@ -135,8 +137,8 @@ export class Interaction {
     } else this.cam.zoom(Math.exp(dy * 0.0011));
   }
 
-  endGrab(cancelled = false) {
-    if (this.grabPointer >= 0) this.app.grabEnd(cancelled);
+  endGrab(cancelled = false, time) {
+    if (this.grabPointer >= 0) this.app.grabEnd(cancelled, time);
     this.grabPointer = -1; this.twist = 0;
     this.c.style.cursor = 'default';
   }
