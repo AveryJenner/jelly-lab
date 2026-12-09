@@ -2,10 +2,10 @@
 // SDF → Surface Nets（高精度渲染网格）→ 规则晶格四面体（低精度物理网格）→ 重心坐标绑定
 // 并把外壳、内核、附件（眼睛/吸盘/牙齿/气泡）与附属软体（液滴/小鱼）合并为统一顶点流。
 
-import { surfaceNets } from './surfaceNets.js';
-import { buildTetMesh } from './tetrahedralMesh.js';
-import { bindPoints } from './skinning.js';
-import { rng } from './math.js';
+import { surfaceNets } from '../geometry/surfaceNets.js';
+import { buildTetMesh } from '../geometry/tetrahedralMesh.js';
+import { bindPoints } from '../geometry/skinning.js';
+import { rng } from '../math.js';
 
 // 材质 ID（与 WGSL 中保持一致）
 export const MAT = { SHELL: 0, CORE: 1, DROP: 2, FISH: 3, EYE_DARK: 10, SUCKER: 12, TOOTH: 13, BUBBLE: 14, STOMACH: 15 };

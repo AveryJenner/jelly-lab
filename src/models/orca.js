@@ -1,12 +1,12 @@
 // orca.js — 03 / Orca Jelly
 import { orcaSDF, orcaTrunk, orcaCoreSDF, orcaLabel, fishSDF, mouthY, CORNER_X, GAP, FLUKE_Y, YC, HT, HB, W } from './orcaShape.js';
-import { bindPoints, skinPoint } from './skinning.js';
-import { surfaceNets } from './surfaceNets.js';
+import { bindPoints, skinPoint } from '../geometry/skinning.js';
+import { surfaceNets } from '../geometry/surfaceNets.js';
 import { uvSphere, MAT } from './common.js';
 import { surfacePoint, lathe, mergeMeshes } from './shapes.js';
 import { material } from './palette.js';
 import { SpineBend, easeInOut } from './actuators.js';
-import { smoothstep, rng } from './math.js';
+import { smoothstep, rng } from '../math.js';
 
 const TOOTH = [[0,-.19,0], [.72,-.16,0], [.81,0,.1], [.61,.60,.55], [.32,1.09,.9], [.15,1.23,1], [0,1.26,1]].reverse();
 const STOMACH = [[0.05, 0.2, 0.0], [0.18, 0.19, 0.06], [-0.08, 0.19, -0.05], [0.1, 0.25, -0.06], [-0.02, 0.25, 0.07]];

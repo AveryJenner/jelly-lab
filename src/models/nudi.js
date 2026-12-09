@@ -1,6 +1,6 @@
 // Pale ruffled mantle, a pair of club-like rhinophores and a six-leaf gill rosette.
-import { ellipsoid, orientedEllipsoid, smin, smax, roundCone } from './sdf.js';
-import { smoothstep } from './math.js';
+import { ellipsoid, orientedEllipsoid, smin, smax, roundCone } from '../geometry/sdf.js';
+import { smoothstep } from '../math.js';
 import { loft } from './shapes.js';
 import { material } from './palette.js';
 

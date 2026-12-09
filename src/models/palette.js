@@ -1,6 +1,6 @@
 // palette.js — 由"给定厚度下的透射颜色"反推 Beer-Lambert 吸收系数
 // σ = −ln(T) / t_ref，使厚度 t_ref 处的透射色等于设计色；更厚 → 更浓郁，更薄 → 更清透。
-import { hexToLinear } from './math.js';
+import { hexToLinear } from '../math.js';
 
 export function sigmaFrom(hex, tRef) {
   return hexToLinear(hex).map((c) => -Math.log(Math.max(c, 0.003)) / tRef);

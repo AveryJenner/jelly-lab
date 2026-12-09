@@ -1,11 +1,11 @@
 // dolphin.js — 01 / Dolphin Jelly
 import { dolphinSDF, dolphinBody, dolphinCoreSDF, YC, HT, HB, W } from './dolphinShape.js';
-import { sphere } from './sdf.js';
+import { sphere } from '../geometry/sdf.js';
 import { surfacePoint } from './shapes.js';
 import { uvSphere, MAT } from './common.js';
 import { material } from './palette.js';
 import { SpineBend } from './actuators.js';
-import { smoothstep } from './math.js';
+import { smoothstep } from '../math.js';
 
 export default {
   key: 'dolphin', label: 'Dolphin', number: '045', modelId: 0,
