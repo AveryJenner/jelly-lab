@@ -1,0 +1,10 @@
+{
+  "name": "jelly-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JELLY LAB - Interactive Soft Body Material Studies (WebGPU + WGSL + XPBD)",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  }
+}
