@@ -4,7 +4,7 @@ import { uvSphere, MAT } from './common.js';
 import { surfacePoint, lathe, mergeMeshes } from './shapes.js';
 import { material } from './palette.js';
 import { easeInOut } from './actuators.js';
-import { smoothstep } from './math.js';
+import { smoothstep } from '../math.js';
 
 // 吸盘剖面 (ρ, h, 杯深参数)：中央内凹、隆起的环形边缘、外壁埋入腕体
 const SUCKER = [[0, -0.2, 1], [0.28, -0.16, 0.92], [0.5, 0.04, 0.62], [0.68, 0.3, 0.3], [0.84, 0.38, 0.08], [1.0, 0.27, 0], [1.07, 0.04, 0], [1.0, -0.45, 0]];

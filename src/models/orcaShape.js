@@ -1,7 +1,7 @@
 // 虎鲸的额头、钝吻与背部共用连续截面。
-import { ellipsoid, curvedFin, sphere, smin, smax } from './sdf.js';
+import { ellipsoid, curvedFin, sphere, smin, smax } from '../geometry/sdf.js';
 import { loft } from './shapes.js';
-import { smoothstep } from './math.js';
+import { smoothstep } from '../math.js';
 
 const body = loft([
   [-1.044,0,.082,0,1.0], [-.956,0,.104,.064,1.18], [-.80,0,.153,.094,1.23],

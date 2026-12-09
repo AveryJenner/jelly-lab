@@ -1,6 +1,6 @@
 // Upper mantle and continuous web, with eight soft points along the rim.
-import { ellipsoid, smin, smax } from './sdf.js';
-import { smoothstep } from './math.js';
+import { ellipsoid, smin, smax } from '../geometry/sdf.js';
+import { smoothstep } from '../math.js';
 import { surfacePoint } from './shapes.js';
 import { MAT, uvSphere } from './common.js';
 import { material } from './palette.js';

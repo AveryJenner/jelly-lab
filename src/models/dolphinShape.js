@@ -1,5 +1,5 @@
 // 轴向椭圆截面从尾柄连续过渡到额隆。胸部饱满，额头下方留出吻折。
-import { ellipsoid, sphere, smin, smax } from './sdf.js';
+import { ellipsoid, sphere, smin, smax } from '../geometry/sdf.js';
 import { loft } from './shapes.js';
 
 const body = loft([

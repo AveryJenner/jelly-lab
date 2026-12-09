@@ -3,16 +3,16 @@
 // 主线程 → Worker：load / step / param / action / reset / grabStart / grabMove / twist / grabEnd
 // Worker → 主线程：loaded（渲染数据）/ frame（节点位置+形变梯度、附属物状态、实时读数）/ error
 
-import { buildModelData, createWorld } from './modelLoader.js';
+import { buildModelData, createWorld } from '../modelLoader.js';
 import { Grab } from './grab.js';
-import { skinPoint } from './skinning.js';
+import { skinPoint } from '../geometry/skinning.js';
 import { UNIT_CM } from './xpbd.js';
-import dolphin from './dolphin.js';
-import octopus from './octopus.js';
-import orca from './orca.js';
-import dessert from './dessert.js';
-import dumbo from './dumbo.js?v=10.1';
-import nudi from './nudi.js';
+import dolphin from '../models/dolphin.js';
+import octopus from '../models/octopus.js';
+import orca from '../models/orca.js';
+import dessert from '../models/dessert.js';
+import dumbo from '../models/dumbo.js?v=10.1';
+import nudi from '../models/nudi.js';
 
 const DEFS = { dolphin, octopus, orca, dessert, dumbo, nudi };
 const cache = new Map();

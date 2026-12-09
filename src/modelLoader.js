@@ -1,8 +1,8 @@
 // modelLoader.js — 模型 CPU 数据准备（建模 + 物理网格 + 绑定），结果按模型缓存，
 // 切换模型时只重建 GPU 资源与物理世界状态，不重复求值 SDF。
-import { buildBody, assemble } from './common.js';
-import { bindPoints } from './skinning.js';
-import { SoftWorld, UNIT_CM } from './xpbd.js';
+import { buildBody, assemble } from './models/common.js';
+import { bindPoints } from './geometry/skinning.js';
+import { SoftWorld, UNIT_CM } from './physics/xpbd.js';
 
 export const DENSITY = 1.06; // 明胶凝胶密度 g/cm³
 

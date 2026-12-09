@@ -1,6 +1,6 @@
 // 圆润的外套膜与八条独立卷曲的短腕，正面朝 +z。
-import { ellipsoid, variableRadiusCurve, smin, smax } from './sdf.js';
-import { rng, smoothstep } from './math.js';
+import { ellipsoid, variableRadiusCurve, smin, smax } from '../geometry/sdf.js';
+import { rng, smoothstep } from '../math.js';
 
 export const ARM_COUNT = 8;
 const R = rng(42);

@@ -7,12 +7,12 @@ import { OrbitCamera } from './camera.js';
 import { Interaction } from './interaction.js';
 import { UI } from './ui.js';
 import { normalize } from './math.js';
-import dolphin from './dolphin.js';
-import octopus from './octopus.js';
-import orca from './orca.js';
-import dessert from './dessert.js';
-import dumbo from './dumbo.js?v=10.1';
-import nudi from './nudi.js';
+import dolphin from './models/dolphin.js';
+import octopus from './models/octopus.js';
+import orca from './models/orca.js';
+import dessert from './models/dessert.js';
+import dumbo from './models/dumbo.js?v=10.1';
+import nudi from './models/nudi.js';
 
 const MODELS = [dolphin, octopus, orca, dessert, dumbo, nudi];
 const DEF = Object.fromEntries(MODELS.map((m) => [m.key, m]));
@@ -28,7 +28,7 @@ async function loadShaders() {
   const names = ['common', 'skinning', 'shadow', 'thickness', 'ground', 'jelly', 'postprocess'];
   const out = {};
   await Promise.all(names.map(async (n) => {
-    const r = await fetch(new URL('./' + n + '.wgsl' + release, import.meta.url));
+    const r = await fetch(new URL('./shaders/' + n + '.wgsl' + release, import.meta.url));
     if (!r.ok) throw new Error('Could not load shader ' + n + '.wgsl (' + r.status + '). Serve the project over HTTP.');
     out[n === 'postprocess' ? 'post' : n] = await r.text();
   }));
@@ -92,7 +92,7 @@ class App {
     }
     this.camera = new OrbitCamera();
     this.interaction = new Interaction(this.canvas, this.camera, this);
-    this.sim = new Worker(new URL('./simWorker.js' + release, import.meta.url), { type: 'module' });
+    this.sim = new Worker(new URL('./physics/simWorker.js' + release, import.meta.url), { type: 'module' });
     this.sim.onmessage = (e) => this.onSim(e.data);
     this.sim.onerror = (e) => { console.error(e); showError('Physics worker failed: ' + (e.message || 'unknown error')); };
     this.resize();

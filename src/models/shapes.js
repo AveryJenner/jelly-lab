@@ -1,5 +1,5 @@
 // shapes.js — 模型共享的程序化建模辅助函数
-import { gradient } from './sdf.js';
+import { gradient } from '../geometry/sdf.js';
 
 // 非等距自然三次样条。先用三对角消元求节点二阶导，再逐段计算 C² 曲线。
 function spline(x, y) {

@@ -2,8 +2,8 @@
 // 外形：柱坐标 r = baseRadius(y) · (1 + amplitude(y) · cos(lobes · θ))
 // 顶部平坦带轻微凹陷、圆润倒角，底部外扩并贴合桌面；波纹从顶部向底部逐渐增强。
 
-import { smax, smin } from './sdf.js';
-import { smoothstep } from './math.js';
+import { smax, smin } from '../geometry/sdf.js';
+import { smoothstep } from '../math.js';
 import { material } from './palette.js';
 import { SphereCollider, PlaneCollider, easeInOut } from './actuators.js';
 
